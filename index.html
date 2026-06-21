@@ -19,8 +19,8 @@
       }
     })();
   </script>
-<meta content="A modern homepage redesign concept for the American Chamber of Commerce of the Philippines, Version 5 with the official AmCham promotional image carousel." name="description"/>
-<title>Version 6 Working — AmCham Philippines — Business Moves Forward | Version 5</title>
+<meta content="A modern AmCham Philippines homepage redesign, Version 7 working build with a fully audited light and dark visual system." name="description"/>
+<title>Version 9 Working — AmCham Philippines — Business Moves Forward</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,700;1,600&amp;display=swap" rel="stylesheet"/>
@@ -143,6 +143,14 @@
     .brand-logo {
       width: 50px; height: 50px; object-fit: contain; border-radius: 8px;
       background: white; padding: 3px; box-shadow: 0 8px 20px rgba(4,18,36,.12);
+    }
+    /* Version 9 — larger primary header logo without changing navbar geometry */
+    .site-header .brand-logo {
+      width: 64px;
+      height: 64px;
+      padding: 1px;
+      border-radius: 10px;
+      box-shadow: 0 10px 26px rgba(4,18,36,.16);
     }
     .brand-copy { display: grid; line-height: 1; }
     .brand-copy strong { font-size: 14px; letter-spacing: .03em; }
@@ -624,6 +632,7 @@
       .site-header { height: 68px; }
       .brand-copy { display: none; }
       .brand-logo { width: 46px; height: 46px; }
+      .site-header .brand-logo { width: 54px; height: 54px; padding: 1px; border-radius: 9px; }
       .hero { padding: 150px 0 68px; }
       .hero h1 { font-size: clamp(50px, 15vw, 69px); }
       .hero-actions .btn { width: 100%; }
@@ -803,6 +812,35 @@
     html[data-theme="dark"] .impact-card:not(:nth-child(2)):not(:nth-child(4)),
     html[data-theme="dark"] .publication-card:not(.red),
     html[data-theme="dark"] .logo-tile { color: var(--text-strong); background: var(--surface-1); border-color: var(--line); }
+    html[data-theme="dark"] .journey-icon {
+      color: #91c7ff;
+      background: linear-gradient(145deg, #173b64, #102b4d);
+      border: 1px solid rgba(145,199,255,.38);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 10px 24px rgba(0,0,0,.22);
+    }
+    html[data-theme="dark"] .journey-card:nth-child(2) .journey-icon,
+    html[data-theme="dark"] .journey-card:nth-child(4) .journey-icon {
+      color: #ff9aa8;
+      background: linear-gradient(145deg, #4a1d2a, #35131d);
+      border-color: rgba(255,154,168,.38);
+    }
+    html[data-theme="dark"] .journey-icon svg {
+      display: block;
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      filter: drop-shadow(0 1px 0 rgba(255,255,255,.08));
+    }
+    html[data-theme="dark"] .journey-card:hover .journey-icon {
+      color: #d8ebff;
+      border-color: rgba(165,211,255,.68);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 14px 30px rgba(0,0,0,.30);
+    }
+    html[data-theme="dark"] .journey-card:nth-child(2):hover .journey-icon,
+    html[data-theme="dark"] .journey-card:nth-child(4):hover .journey-icon {
+      color: #ffd3d9;
+      border-color: rgba(255,170,182,.68);
+    }
     html[data-theme="dark"] .journey-arrow { color: var(--text-strong); background: var(--surface-2); }
     html[data-theme="dark"] .journey-card:hover .journey-arrow { color: #071a33; background: #edf4ff; }
     html[data-theme="dark"] .committee-item:hover,
@@ -1027,16 +1065,18 @@
       background-size: 36px 36px; mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
     }
     .showcase-head {
-      position: relative; z-index: 2; display: flex; align-items: end; justify-content: space-between;
-      gap: 28px; margin-bottom: 28px;
+      position: relative; z-index: 2; display: block; margin-bottom: 28px;
     }
     .showcase-head h2 {
       margin: 11px 0 0; max-width: 760px; color: var(--text-strong);
       font-size: clamp(34px, 4.2vw, 57px); line-height: 1; letter-spacing: -.045em;
     }
     .showcase-head h2 em { color: var(--red-600); font-family: "Playfair Display", serif; font-weight: 600; }
-    .showcase-head p { max-width: 670px; margin: 16px 0 0; color: var(--text-muted); line-height: 1.75; }
-    .showcase-controls { display: flex; align-items: center; gap: 9px; flex: 0 0 auto; }
+    .showcase-head p { max-width: 670px; margin: 16px 0 0; color: var(--text-body); line-height: 1.75; }
+    .showcase-controls {
+      display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex: 0 0 auto;
+      justify-self: end;
+    }
     .showcase-control {
       width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 50%;
       display: grid; place-items: center; color: var(--text-strong); background: var(--surface-1);
@@ -1095,9 +1135,35 @@
     }
 
     .showcase-footer {
-      position: relative; z-index: 3; padding: 18px 20px; display: grid; grid-template-columns: auto 1fr auto;
-      gap: 18px; align-items: center; border-top: 1px solid rgba(255,255,255,.1); color: white;
-      background: rgba(3,13,27,.82); backdrop-filter: blur(14px);
+      position: relative; z-index: 3; padding: 16px 18px; display: grid;
+      grid-template-columns: auto minmax(110px, 1fr) auto auto;
+      gap: 16px; align-items: center; border-top: 1px solid rgba(255,255,255,.1); color: white;
+      background: rgba(3,13,27,.88); backdrop-filter: blur(16px);
+    }
+    .showcase-footer {
+      isolation: isolate;
+      pointer-events: auto;
+    }
+    .showcase-footer .showcase-controls {
+      position: relative;
+      z-index: 20;
+      padding-left: 2px;
+      pointer-events: auto;
+    }
+    .showcase-footer .showcase-control {
+      position: relative;
+      z-index: 21;
+      pointer-events: auto;
+      flex: 0 0 auto;
+      width: 40px; height: 40px; color: #fff; background: rgba(255,255,255,.08);
+      border-color: rgba(255,255,255,.18); box-shadow: none;
+    }
+    .showcase-footer .showcase-control:hover {
+      color: #fff; background: rgba(255,255,255,.15); border-color: rgba(255,98,116,.72);
+      transform: translateY(-2px);
+    }
+    .showcase-footer .showcase-control:focus-visible {
+      outline: 2px solid #ff7182; outline-offset: 3px;
     }
     .showcase-count { min-width: 56px; font-size: 11px; font-weight: 800; letter-spacing: .11em; }
     .showcase-count span { color: #ff6274; }
@@ -1115,27 +1181,444 @@
 
     html[data-theme="dark"] .community-showcase { background: radial-gradient(circle at 8% 15%, rgba(239,51,73,.1), transparent 24%), radial-gradient(circle at 92% 70%, rgba(58,123,205,.13), transparent 28%), var(--surface-0); }
     html[data-theme="dark"] .community-showcase::before { background-image: linear-gradient(rgba(180,204,233,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(180,204,233,.035) 1px, transparent 1px); }
-    html[data-theme="dark"] .showcase-control { color: var(--text-strong); background: var(--surface-1); border-color: var(--line); }
+    html[data-theme="dark"] .showcase-footer .showcase-control {
+      color: #f7fbff; background: rgba(255,255,255,.09); border-color: rgba(196,217,243,.22);
+    }
     html[data-theme="dark"] .showcase-carousel { border-color: rgba(85,117,153,.3); box-shadow: 0 35px 95px rgba(0,0,0,.43); }
 
     @media (max-width: 860px) {
       .community-showcase { padding: 12px 0 82px; }
       .showcase-slide { aspect-ratio: 5 / 3; }
-      .showcase-head { align-items: flex-start; }
+      .showcase-head { display: block; }
       .showcase-head p { font-size: 14px; }
     }
 
     @media (max-width: 620px) {
-      .showcase-head { display: grid; gap: 20px; }
+      .showcase-head { display: block; }
       .showcase-head h2 { font-size: 39px; }
       .showcase-controls { gap: 6px; }
-      .showcase-control { width: 41px; height: 41px; }
+      .showcase-footer .showcase-control { width: 39px; height: 39px; }
       .showcase-carousel { border-radius: 22px; }
       .showcase-slide { aspect-ratio: 5 / 3; min-height: 0; }
       .showcase-ad .swiper-slide-bg { background-size: contain !important; background-color: #fff; }
       .showcase-ordinal { right: 10px; top: 10px; min-width: 58px; padding: 7px 9px; font-size: 9px; }
-      .showcase-footer { grid-template-columns: auto 1fr; gap: 12px; padding: 15px 16px; }
-      .showcase-dots { grid-column: 1 / -1; justify-content: center; max-width: none; }
+      .showcase-footer {
+        grid-template-columns: auto minmax(28px, 1fr) auto; gap: 11px; padding: 14px 14px 13px;
+      }
+      .showcase-dots { grid-column: 1 / -1; grid-row: 2; justify-content: center; max-width: none; padding-top: 2px; }
+      .showcase-footer .showcase-controls { grid-column: 3; grid-row: 1; }
+    }
+
+
+
+
+    /* Version 8: promotion controls moved into the carousel footer. */
+    /* Version 7: dark-mode readability and corporate-partner refinement. */
+    html[data-theme="dark"] .section-head .text-link {
+      color: #e4eeff;
+      padding: 9px 12px;
+      margin-left: -12px;
+      border: 1px solid rgba(151, 184, 225, .22);
+      border-radius: 999px;
+      background: rgba(255,255,255,.045);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.045);
+    }
+    html[data-theme="dark"] .section-head .text-link:hover,
+    html[data-theme="dark"] .section-head .text-link:focus-visible {
+      color: #ffffff;
+      border-color: rgba(255,255,255,.38);
+      background: rgba(255,255,255,.09);
+    }
+    html[data-theme="dark"] .section-head .text-link svg { color: #ff7f90; }
+
+    html[data-theme="dark"] .partners {
+      position: relative;
+      isolation: isolate;
+      border-top: 1px solid rgba(129,163,205,.14);
+      border-bottom: 1px solid rgba(129,163,205,.12);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(65,116,181,.19), transparent 34%),
+        radial-gradient(circle at 88% 8%, rgba(239,51,73,.13), transparent 28%),
+        linear-gradient(180deg, #081a2f 0%, #061423 100%);
+    }
+    html[data-theme="dark"] .partners::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .22;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+      mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+    }
+    html[data-theme="dark"] .partners-intro {
+      position: relative;
+      padding: 28px 30px;
+      border: 1px solid rgba(144,177,217,.20);
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(16,41,70,.92), rgba(8,27,48,.78));
+      box-shadow: 0 24px 60px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.045);
+      backdrop-filter: blur(14px);
+    }
+    html[data-theme="dark"] .partners-intro > div:first-child {
+      position: relative;
+      padding-left: 18px;
+    }
+    html[data-theme="dark"] .partners-intro > div:first-child::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 2px;
+      bottom: 2px;
+      width: 4px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--red-500), #6fa9ef);
+      box-shadow: 0 0 18px rgba(239,51,73,.25);
+    }
+    html[data-theme="dark"] .partners-intro .eyebrow { color: #ff8191; }
+    html[data-theme="dark"] .partners-intro h2 {
+      color: #f6f9ff;
+      text-shadow: 0 8px 28px rgba(0,0,0,.2);
+    }
+    html[data-theme="dark"] .partners-intro p { color: #bdcbe0; }
+    html[data-theme="dark"] .logo-marquee {
+      padding: 4px 0 10px;
+      filter: drop-shadow(0 18px 30px rgba(0,0,0,.16));
+    }
+    html[data-theme="dark"] .logo-tile {
+      border-color: rgba(193,208,229,.22);
+      background: linear-gradient(180deg, rgba(255,255,255,.98), rgba(239,244,250,.96));
+      box-shadow: 0 16px 36px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.95);
+    }
+    html[data-theme="dark"] .logo-tile img {
+      filter: grayscale(1);
+      opacity: .72;
+    }
+    html[data-theme="dark"] .logo-tile:hover {
+      border-color: rgba(255,255,255,.52);
+      box-shadow: 0 20px 46px rgba(0,0,0,.27), 0 0 0 1px rgba(111,169,239,.12);
+    }
+    html[data-theme="dark"] .logo-tile:hover img { filter: none; opacity: 1; }
+
+  
+
+    /* Version 7 — precise icon centering refinement */
+    .journey-index > .journey-icon,
+    .benefit-card > .benefit-icon {
+      box-sizing: border-box;
+      flex: 0 0 auto;
+      padding: 0;
+      margin: 0;
+      line-height: 0;
+      vertical-align: middle;
+      align-items: center;
+      justify-content: center;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .journey-index > .journey-icon {
+      display: inline-flex;
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      min-height: 48px;
+    }
+
+    .benefit-card > .benefit-icon {
+      display: inline-flex !important;
+      width: 50px;
+      height: 50px;
+      min-width: 50px;
+      min-height: 50px;
+      margin-top: 0 !important;
+      color: #ff8997;
+    }
+
+    .journey-index > .journey-icon > svg,
+    .benefit-card > .benefit-icon > svg {
+      display: block;
+      flex: 0 0 auto;
+      margin: 0;
+      padding: 0;
+      position: static;
+      inset: auto;
+      transform: none;
+      transform-origin: center;
+      vertical-align: middle;
+      overflow: visible;
+      stroke: currentColor;
+    }
+
+    .journey-index > .journey-icon > svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .benefit-card > .benefit-icon > svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    /* Prevent the generic benefit text rule from affecting the icon wrapper. */
+    .benefit-card > .benefit-icon,
+    .benefit-card > .benefit-icon * {
+      margin-top: 0;
+    }
+
+    html[data-theme="dark"] .journey-index > .journey-icon,
+    html[data-theme="dark"] .benefit-card > .benefit-icon {
+      align-items: center;
+      justify-content: center;
+    }
+
+
+    /* Version 7 — complete dark-mode contrast and icon visibility audit */
+    html[data-theme="dark"] {
+      --muted: #b8c7da;
+      --text-body: #bdcadb;
+      --line: #385371;
+    }
+
+    html[data-theme="dark"] .eyebrow { color: #ff8f9f; }
+    html[data-theme="dark"] .section-title em,
+    html[data-theme="dark"] .showcase-head h2 em { color: #ff7f91; }
+    html[data-theme="dark"] .section-copy,
+    html[data-theme="dark"] .showcase-head p,
+    html[data-theme="dark"] .contact-intro p,
+    html[data-theme="dark"] .assistant-launcher-copy small,
+    html[data-theme="dark"] .assistant-note { color: var(--text-body); }
+
+    html[data-theme="dark"] .text-link {
+      color: #e6f0ff;
+      text-shadow: 0 1px 0 rgba(0,0,0,.18);
+    }
+    html[data-theme="dark"] .text-link svg {
+      color: #ff8c9b;
+      stroke: currentColor;
+      opacity: 1;
+    }
+
+    /* Navigation, search and utility icons */
+    html[data-theme="dark"] .mega-link strong,
+    html[data-theme="dark"] .search-result strong,
+    html[data-theme="dark"] .contact-route strong,
+    html[data-theme="dark"] .assistant-launcher-copy strong { color: #f4f8ff; }
+    html[data-theme="dark"] .mega-link span,
+    html[data-theme="dark"] .search-result span,
+    html[data-theme="dark"] .search-label,
+    html[data-theme="dark"] .key { color: #b8c7da; }
+    html[data-theme="dark"] .search-result > span:last-child { color: #eef5ff; }
+
+    html[data-theme="dark"] .mega-icon,
+    html[data-theme="dark"] .search-result-icon {
+      color: #a9d5ff;
+      background: linear-gradient(145deg, #173d67, #102b4d);
+      border: 1px solid rgba(169,213,255,.34);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    html[data-theme="dark"] .mega-icon.red {
+      color: #ff9caa;
+      background: linear-gradient(145deg, #4a1c29, #35131d);
+      border-color: rgba(255,156,170,.34);
+    }
+    /* Reset generic card-span rules so icon containers remain centered and bright. */
+    html[data-theme="dark"] .mega-link > .mega-icon,
+    html[data-theme="dark"] .search-result > .search-result-icon {
+      display: grid;
+      place-items: center;
+      margin-top: 0;
+      padding: 0;
+      color: #a9d5ff;
+      font-size: 13px;
+      line-height: 1;
+    }
+    html[data-theme="dark"] .mega-link > .mega-icon.red { color: #ff9caa; }
+    html[data-theme="dark"] .mega-icon svg,
+    html[data-theme="dark"] .search-result-icon svg,
+    html[data-theme="dark"] .login-icon svg,
+    html[data-theme="dark"] .search-btn svg,
+    html[data-theme="dark"] .theme-toggle svg,
+    html[data-theme="dark"] .mobile-toggle svg {
+      color: inherit;
+      stroke: currentColor;
+      opacity: 1;
+    }
+    html[data-theme="dark"] .site-header.scrolled .login-icon,
+    html[data-theme="dark"] .site-header.scrolled .search-btn,
+    html[data-theme="dark"] .site-header.scrolled .theme-toggle,
+    html[data-theme="dark"] .site-header.scrolled .mobile-toggle {
+      color: #eaf3ff;
+      background: #112944;
+      border-color: #3f5d7e;
+    }
+
+    /* Journey and membership cards */
+    html[data-theme="dark"] .journey-index { color: #c3d2e5; }
+    html[data-theme="dark"] .journey-index > span:first-child { color: #cbd9ea; }
+    html[data-theme="dark"] .journey-arrow {
+      color: #dcecff;
+      background: #15314f;
+      border: 1px solid rgba(164,205,247,.22);
+    }
+    html[data-theme="dark"] .benefit-card {
+      border-color: rgba(196,215,239,.24);
+      background: rgba(255,255,255,.075);
+    }
+    html[data-theme="dark"] .benefit-card strong { color: #ffffff; }
+    html[data-theme="dark"] .benefit-card > span:not(.benefit-icon):not(.benefit-number) > span { color: #c3d1e3; }
+    html[data-theme="dark"] .benefit-number { color: #aebfd5; opacity: 1; }
+    html[data-theme="dark"] .benefit-card > .benefit-icon {
+      color: #ff9eaa;
+      background: linear-gradient(145deg, rgba(239,51,73,.28), rgba(121,22,39,.27));
+      border: 1px solid rgba(255,158,170,.34);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 10px 24px rgba(0,0,0,.18);
+    }
+    html[data-theme="dark"] .benefit-card > .benefit-icon > svg,
+    html[data-theme="dark"] .journey-index > .journey-icon > svg {
+      color: inherit;
+      stroke: currentColor;
+      opacity: 1;
+      filter: drop-shadow(0 1px 0 rgba(255,255,255,.08));
+    }
+
+    /* Committee, impact and publication visibility */
+    html[data-theme="dark"] .committee-item > svg {
+      color: #acd6ff;
+      stroke: currentColor;
+      opacity: 1;
+    }
+    html[data-theme="dark"] .committee-item:hover > svg,
+    html[data-theme="dark"] .committee-item.active > svg { color: #ffffff; }
+    html[data-theme="dark"] .committee-more .btn,
+    html[data-theme="dark"] .publications .btn:not(.btn-red):not(.btn-light):not(.btn-outline) {
+      color: #071a33;
+      background: #edf5ff;
+      border-color: rgba(255,255,255,.68);
+      box-shadow: 0 12px 28px rgba(0,0,0,.25);
+    }
+    html[data-theme="dark"] .impact-number { color: #c4d2e3; opacity: 1; }
+    html[data-theme="dark"] .impact-card:nth-child(2) .impact-number,
+    html[data-theme="dark"] .impact-card:nth-child(4) .impact-number { color: rgba(255,255,255,.82); }
+    html[data-theme="dark"] .impact-card:nth-child(1) .impact-icon,
+    html[data-theme="dark"] .impact-card:nth-child(3) .impact-icon {
+      color: #a9d5ff;
+      background: linear-gradient(145deg, #173d67, #102b4d);
+      border: 1px solid rgba(169,213,255,.34);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    html[data-theme="dark"] .impact-card .impact-icon svg {
+      color: inherit;
+      stroke: currentColor;
+      opacity: 1;
+    }
+    html[data-theme="dark"] .impact-card:nth-child(2) p,
+    html[data-theme="dark"] .impact-card:nth-child(4) p,
+    html[data-theme="dark"] .publication-card.red p { color: rgba(255,255,255,.86); }
+    html[data-theme="dark"] .publication-card:not(.red) h3 { color: #f4f8ff; }
+    html[data-theme="dark"] .publication-card .card-icon {
+      color: #09213f;
+      background: #f3f7fd;
+      box-shadow: 0 10px 24px rgba(0,0,0,.22);
+    }
+
+    /* Contact, quick access and assistant */
+    html[data-theme="dark"] .contact-route-icon {
+      color: #b5dcff;
+      background: linear-gradient(145deg, #173d67, #102b4d);
+      border: 1px solid rgba(181,220,255,.32);
+    }
+    html[data-theme="dark"] .contact-route:nth-child(2) .contact-route-icon {
+      color: #ff9eaa;
+      background: linear-gradient(145deg, #4a1c29, #35131d);
+      border-color: rgba(255,158,170,.34);
+    }
+    html[data-theme="dark"] .contact-route-icon svg,
+    html[data-theme="dark"] .contact-route-arrow svg,
+    html[data-theme="dark"] .access-link-icon svg,
+    html[data-theme="dark"] .assistant-launcher-icon svg,
+    html[data-theme="dark"] .assistant-send svg,
+    html[data-theme="dark"] .assistant-close svg {
+      color: inherit;
+      stroke: currentColor;
+      opacity: 1;
+    }
+    html[data-theme="dark"] .contact-route-arrow {
+      color: #e8f2ff;
+      background: #15314f;
+      border: 1px solid rgba(181,220,255,.20);
+    }
+    html[data-theme="dark"] .access-dock-label { color: #b6c7dc; }
+    html[data-theme="dark"] .access-link {
+      color: #c3e1ff;
+      background: #15314f;
+      border: 1px solid rgba(181,220,255,.18);
+    }
+    html[data-theme="dark"] .assistant-launcher {
+      color: #f2f7ff;
+      border-color: rgba(176,204,235,.28);
+      background: rgba(10,27,48,.94);
+    }
+    html[data-theme="dark"] .assistant-launcher-icon {
+      color: #ffffff;
+      background: linear-gradient(145deg, #ef3349, #c9182d);
+    }
+
+    /* Event, carousel and general control visibility */
+    html[data-theme="dark"] .filter-chip,
+    html[data-theme="dark"] .round-btn,
+    html[data-theme="dark"] .hero-event-arrow,
+    html[data-theme="dark"] .showcase-control {
+      color: #f2f7ff;
+      border-color: rgba(204,222,243,.28);
+      background: rgba(255,255,255,.09);
+    }
+    html[data-theme="dark"] .filter-chip:hover,
+    html[data-theme="dark"] .round-btn:hover,
+    html[data-theme="dark"] .hero-event-arrow:hover,
+    html[data-theme="dark"] .showcase-control:hover {
+      color: #ffffff;
+      border-color: rgba(255,255,255,.55);
+    }
+    html[data-theme="dark"] .event-arrow {
+      color: #f1f6ff;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.14);
+    }
+    html[data-theme="dark"] .event-arrow svg,
+    html[data-theme="dark"] .hero-event-arrow svg,
+    html[data-theme="dark"] .showcase-control svg,
+    html[data-theme="dark"] .event-console-action svg {
+      color: inherit;
+      stroke: currentColor;
+      opacity: 1;
+    }
+    html[data-theme="dark"] .hero-event-dot { background: rgba(255,255,255,.48); }
+    html[data-theme="dark"] .hero-event-dot.active { background: #ff5368; }
+    html[data-theme="dark"] .showcase-dot { background: rgba(255,255,255,.46); }
+    html[data-theme="dark"] .showcase-dot[aria-current="true"] { background: #ff5368; }
+    html[data-theme="dark"] .showcase-count,
+    html[data-theme="dark"] .hero-event-count { color: #c4d3e5; }
+
+    /* Footer and small-print readability */
+    html[data-theme="dark"] .site-footer { color: #c4d2e4; }
+    html[data-theme="dark"] .footer-brand p { color: #aebfd5; }
+    html[data-theme="dark"] .footer-col a,
+    html[data-theme="dark"] .footer-col span,
+    html[data-theme="dark"] .footer-bottom { color: #b7c6d9; }
+    html[data-theme="dark"] .footer-social a {
+      color: #dceaff;
+      border-color: rgba(220,234,255,.24);
+      background: rgba(255,255,255,.035);
+    }
+    html[data-theme="dark"] .footer-social a svg {
+      color: inherit;
+      fill: currentColor;
+      opacity: 1;
     }
 
   </style>
@@ -1510,11 +1993,6 @@
 <div class="container">
 <div class="showcase-head reveal">
 <div><span class="eyebrow">Featured from the business community</span><h2 id="showcaseTitle">Official partner campaigns from the <em>AmCham network.</em></h2><p>The original promotional artwork from the live AmCham homepage is presented in a cleaner, responsive and fully interactive carousel.</p></div>
-<div aria-label="Slider controls" class="showcase-controls">
-<button aria-label="Previous promotion" class="showcase-control" id="showcasePrev" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="19"><path d="m15 18-6-6 6-6"></path></svg></button>
-<button aria-label="Pause automatic slides" aria-pressed="false" class="showcase-control showcase-play" id="showcasePlay" type="button"><svg class="pause-icon" fill="currentColor" viewbox="0 0 24 24" width="17"><path d="M7 5h4v14H7zM13 5h4v14h-4z"></path></svg><svg class="play-icon" fill="currentColor" viewbox="0 0 24 24" width="18"><path d="m8 5 11 7-11 7z"></path></svg></button>
-<button aria-label="Next promotion" class="showcase-control" id="showcaseNext" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="19"><path d="m9 18 6-6-6-6"></path></svg></button>
-</div>
 </div>
 <div aria-label="AmCham promotional campaigns" aria-roledescription="carousel" class="showcase-carousel reveal elementor-element elementor-element-98293b2" id="showcaseCarousel" role="region" tabindex="0">
 <div class="showcase-track" id="showcaseTrack">
@@ -1583,6 +2061,11 @@
 <div class="showcase-count"><span id="showcaseCurrent">01</span> / 12</div>
 <div aria-hidden="true" class="showcase-progress"><div class="showcase-progress-bar" id="showcaseProgress"></div></div>
 <div aria-label="Choose a promotion" class="showcase-dots" id="showcaseDots"></div>
+<div aria-label="Slider controls" class="showcase-controls">
+<button aria-label="Previous promotion" class="showcase-control" id="showcasePrev" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="19"><path d="m15 18-6-6 6-6"></path></svg></button>
+<button aria-label="Pause automatic slides" aria-pressed="false" class="showcase-control showcase-play" id="showcasePlay" type="button"><svg class="pause-icon" fill="currentColor" viewbox="0 0 24 24" width="17"><path d="M7 5h4v14H7zM13 5h4v14h-4z"></path></svg><svg class="play-icon" fill="currentColor" viewbox="0 0 24 24" width="18"><path d="m8 5 11 7-11 7z"></path></svg></button>
+<button aria-label="Next promotion" class="showcase-control" id="showcaseNext" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="19"><path d="m9 18 6-6-6-6"></path></svg></button>
+</div>
 </div>
 <div aria-live="polite" aria-atomic="true" class="showcase-live" id="showcaseLive"></div>
 </div>
@@ -2017,7 +2500,12 @@
         dot.type = 'button';
         dot.className = 'showcase-dot';
         dot.setAttribute('aria-label', `Go to featured partner ${index + 1}`);
-        dot.addEventListener('click', () => goToShowcase(index, true));
+        dot.addEventListener('pointerdown', event => event.stopPropagation());
+        dot.addEventListener('click', event => {
+          event.preventDefault();
+          event.stopPropagation();
+          goToShowcase(index, true);
+        });
         showcaseDots.appendChild(dot);
       });
       const showcaseDotButtons = [...showcaseDots.children];
@@ -2067,9 +2555,26 @@
         showcasePlay.setAttribute('aria-label', showcasePaused ? 'Play automatic slides' : 'Pause automatic slides');
       }
 
-      showcasePrev.addEventListener('click', () => goToShowcase(showcaseIndex - 1));
-      showcaseNext.addEventListener('click', () => goToShowcase(showcaseIndex + 1));
-      showcasePlay.addEventListener('click', () => {
+      // Footer controls sit inside the draggable carousel. Stop pointer events here
+      // so the carousel cannot capture the pointer before a button receives its click.
+      const showcaseControls = showcasePrev?.closest('.showcase-controls');
+      showcaseControls?.addEventListener('pointerdown', event => event.stopPropagation());
+      showcaseControls?.addEventListener('pointermove', event => event.stopPropagation());
+      showcaseControls?.addEventListener('pointerup', event => event.stopPropagation());
+
+      showcasePrev?.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        goToShowcase(showcaseIndex - 1);
+      });
+      showcaseNext?.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        goToShowcase(showcaseIndex + 1);
+      });
+      showcasePlay?.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
         showcasePaused = !showcasePaused;
         syncShowcasePlayButton();
         restartShowcaseProgress();
@@ -2084,6 +2589,9 @@
       });
 
       showcaseCarousel.addEventListener('pointerdown', event => {
+        // Dragging is only for the banner area. Buttons, dots and links must
+        // retain their native click behaviour and must never trigger capture.
+        if (event.target.closest('button, a, input, select, textarea, [role="button"], .showcase-footer')) return;
         if (event.pointerType === 'mouse' && event.button !== 0) return;
         pointerStart = event.clientX;
         pointerDelta = 0;
